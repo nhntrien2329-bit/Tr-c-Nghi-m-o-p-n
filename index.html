@@ -1512,7 +1512,13 @@ Giải thích: Cạnh = 20 / 4 = 5 cm, diện tích = 5 × 5 = 25 cm².`;
 
       function setupPwaInstall() {
         state.pwa.browserInfo = detectBrowserInstallInfo();
-        createDynamicManifestAndIcons();
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+          console.warn('SW register failed:', err);
+        });
+      });
+    }
 
         window.addEventListener('beforeinstallprompt', (e) => {
           e.preventDefault();
